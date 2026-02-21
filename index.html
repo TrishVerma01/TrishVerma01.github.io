@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg,#ffd6e0,#ffeef2);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+}
+
+/* Emoji */
+#emoji {
+    font-size: 60px;
+    margin: 20px 0;
+    transition: 0.3s;
+}
+
+/* Buttons container */
+.buttons {
+    position: relative;
+    height: 130px;
+}
+
+/* Common button style */
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: absolute;
+}
+
+/* YES button */
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    left: 25%;
+    top: 40px;
+}
+
+/* NO button */
+#noBtn {
+    background: #ccc;
+    left: 60%;
+    top: 40px;
+}
+
+/* Message */
+.message {
+    color: #ff4d6d;
+    font-size: 20px;
+    min-height: 40px;
+    margin-top: 15px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity:1; }
+    to { transform: translateY(-10vh); opacity:0; }
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); opacity:0; }
+}
+
+/* Fade animation */
+.fadeOut { animation: fadeOut 0.8s forwards; }
+@keyframes fadeOut {
+    to { opacity:0; transform:scale(0.9); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 style="color:#ff4d6d;">Will you be my Valentine? 💖</h1>
+
+    <div id="emoji">🥺</div>
+
+    <div class="buttons" id="buttonsBox">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <p class="message" id="msg"></p>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const msg = document.getElementById("msg");
+const emoji = document.getElementById("emoji");
+
+let scale = 1;
+let index = 0;
+
+const sadMessages = [
+    "Are you sure? 😢",
+    "Really sure? 🥺",
+    "Think again... 💔",
+    "I'll be sad 😭",
+    "Last chance 😔"
+];
+
+const emojis = ["🥺","😢","😭","💔","😞"];
+
+function moveNo(){
+
+    const container = document.querySelector(".buttons");
+    const rect = container.getBoundingClientRect();
+
+    const maxX = rect.width - noBtn.offsetWidth;
+    const maxY = rect.height - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.right = "auto";  // 🔥 CRITICAL FIX
+
+    msg.innerHTML = sadMessages[index % sadMessages.length];
+    emoji.innerHTML = emojis[index % emojis.length];
+
+    index++;
+
+    scale += 0.1;
+    if (scale > 1.8) scale = 1.8;
+    yesBtn.style.transform = `scale(${scale})`;
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", () => {
+
+    emoji.innerHTML = "😍";
+
+    const box = document.getElementById("buttonsBox");
+    box.classList.add("fadeOut");
+
+    setTimeout(() => {
+        box.style.display = "none";
+    }, 800);
+
+    msg.innerHTML = "Yay 💖 You just made my Valentine special ❤️";
+
+    for(let i=0;i<60;i++){
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.top = "-10px";
+        heart.style.animation = "fall 3s linear forwards";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),3000);
+    }
+});
+
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},600);
+</script>
+
+</body>
+</html>
